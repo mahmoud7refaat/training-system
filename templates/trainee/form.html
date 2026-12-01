@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto; padding: 25px;">
+    <h2>{{ title }}</h2>
+    <hr style="margin: 15px 0;">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn">Save</button>
+            <a href="{% url 'trainee_list' %}" class="btn" style="background: #6c757d; color: white;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
