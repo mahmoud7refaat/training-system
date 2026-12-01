@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Delete Trainee{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto; padding: 25px; text-align: center;">
+    <h2>Delete Trainee</h2>
+    <p style="margin: 20px 0;">Are you sure you want to delete <strong>{{ object.name }}</strong>?</p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn danger">Confirm Delete</button>
+        <a href="{% url 'trainee_list' %}" class="btn" style="background: #6c757d; color: white;">Cancel</a>
+    </form>
+</div>
+{% endblock %}
