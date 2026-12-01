@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1>Courses</h1>
+    <a class="btn" href="{% url 'course_add' %}">+ Add Course</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Duration</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.id }}</td>
+                <td>{{ course.name }}</td>
+                <td>{{ course.description }}</td>
+                <td>{{ course.duration }} hours</td>
+                <td>
+                    <a class="btn small" style="background: #17a2b8; color: #fff;" href="{% url 'course_detail' course.id %}">View</a>
+                    <a class="btn small" href="{% url 'course_update' course.id %}">Update</a>
+                    <a class="btn danger small" href="{% url 'course_delete' course.id %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="empty">No courses found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
