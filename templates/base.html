@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Training System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="{% url 'trainee_list' %}">
+            <img src="{% static 'images/photo_2026-08-17_00-51-55.jpg' %}" alt="Logo">
+            <span>Training System</span>
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h3>Dashboard</h3>
+            <a href="{% url 'trainee_list' %}">Trainees</a>
+            <a href="{% url 'trainee_add' %}">Add Trainee</a>
+            <a href="{% url 'course_list' %}">Courses</a>
+            <a href="{% url 'course_add' %}">Add Course</a>
+        </aside>
+
+        <main class="content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer class="footer">
+        Training System &copy; 2026
+    </footer>
+
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
